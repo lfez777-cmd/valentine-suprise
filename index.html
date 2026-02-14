@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Surprise 💌</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(180deg, #fff 0%, #f8f1fc 100%);
+  font-family: 'Cormorant Garamond', serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* نص السؤال */
+.main-text {
+  text-align: center;
+  z-index: 10;
+}
+
+.main-text h1 {
+  font-size: 2.2rem;
+  color: #2c2c2c;
+  font-weight: bold;
+  margin-bottom: 50px;
+  text-shadow: 0 0 5px rgba(255,0,50,0.3);
+}
+
+/* أزرار Yes / No */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  z-index: 10;
+}
+
+button {
+  padding: 14px 32px;
+  font-size: 18px;
+  border-radius: 40px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  border: none;
+  transition: all 0.3s ease;
+}
+
+#yesBtn {
+  background: linear-gradient(135deg,#ff3c7e,#ff8c00);
+  color: #fff;
+}
+#yesBtn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 35px rgba(255,60,126,0.7);
+}
+
+#noBtn {
+  background: linear-gradient(135deg,#4fc3f7,#1e88e5);
+  color: #fff;
+  position: relative;
+}
+#noBtn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 35px rgba(79,195,247,0.7);
+}
+
+/* شاشة الألعاب النارية */
+#fireworks {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  display: none;
+  z-index: 50;
+}
+
+/* الظرف النهائي */
+.envelope {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 380px;
+  height: 230px;
+  background: #b5179e;
+  border-radius: 12px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+  transform: translate(-50%, -50%) scale(0);
+  transition: 0.8s cubic-bezier(.17,.67,.83,.67);
+  perspective: 1000px;
+  z-index: 100;
+}
+
+.envelope.open {
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 190px solid transparent;
+  border-right: 190px solid transparent;
+  border-top: 120px solid #7209b7;
+  transform-origin: top;
+  z-index: 5;
+}
+
+/* الختم */
+.seal {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: gold;
+  color: #7209b7;
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-weight: bold;
+  box-shadow: 0 0 25px gold;
+  cursor: pointer;
+  z-index: 6;
+  transition: top 1s ease-in-out, transform 0.3s ease;
+}
+.seal.center {
+  top: 95px;
+  transform: translateX(-50%) scale(1.05);
+}
+
+/* الرسالة داخل الظرف */
+.letter {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;  /* الخلفية سوداء */
+  color: white;       /* النص أبيض */
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  display: none;
+  text-align: center;
+  line-height: 1.8;
+  font-size: 1.2rem;
+  overflow-y: auto;
+}
+.letter h2 {
+  margin-bottom: 15px;
+  text-shadow: 0 0 8px #fff, 0 0 15px #fff;
+}
+</style>
+</head>
+<body>
+
+<div class="main-text">
+  <h1>Hafsa, will you be my Valentine?</h1>
+  <div class="buttons" id="questionBox">
+    <button id="yesBtn" class="btn">Yes ❤️</button>
+    <button id="noBtn" class="btn">No 😈</button>
+  </div>
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<div class="envelope" id="envelope">
+  <div class="flap" id="flap"></div>
+  <div class="seal" id="seal" onclick="openLetter()">💌 To Hafsa</div>
+  <div class="letter" id="letter">
+    <h2>To You ❤️</h2>
+    Bghiit ngolik bzaaaaf dle7awyji mais bezaaf dle7wayj mane3refch ngolhoum belhedra
+    Smo7aat be3da 3la Ay haja khayba chetiha mni la m’en hderti la menta3amoli
+    Li bghitk t3erfi 3emri bghiit nderek bchi haja wra 2a7ssan haja
+    Yemken derta hiya dwiit m3ak we3reftk ahssan haja trat hiya 3reeftk
+    Hitach raki wahed personnes li makayet3ewedch hafsa wehda
+    li Kayna hiya nti wraki wlh ta 3ziza 3liya bejehd ya haad lbent
+    Wakha chi mraat kan7sesk b7ala mamsewe9ch wla walakin wlh mabe3lani
+    Raki nti hiya aktaaar wehda 3ziza 3liya hitach lgiit Fik khti sahebti 3cherty
+    Bentyyy kolchi layhefdk liya wra alalavyou Ana 🫶🏻
+  </div>
+</div>
+
+<script>
+// زر No يهرب
+const noBtn = document.getElementById("noBtn");
+function moveNoBtn(){
+  const maxX = window.innerWidth - noBtn.offsetWidth;
+  const maxY = window.innerHeight - noBtn.offsetHeight;
+  const x=Math.random()*maxX;
+  const y=Math.random()*maxY;
+  noBtn.style.position="absolute";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+noBtn.addEventListener("mouseover", moveNoBtn);
+noBtn.addEventListener("touchstart", moveNoBtn);
+
+// إعداد canvas للألعاب النارية
+const fireworksCanvas = document.getElementById("fireworks");
+fireworksCanvas.width = window.innerWidth;
+fireworksCanvas.height = window.innerHeight;
+const ctx = fireworksCanvas.getContext('2d');
+
+class FireworkParticle {
+  constructor(x,y,color){
+    this.x = x;
+    this.y = y;
+    this.color = color;
+    this.radius = 2 + Math.random()*3;
+    this.angle = Math.random()*2*Math.PI;
+    this.speed = 3 + Math.random()*4;
+    this.alpha = 1;
+    this.gravity = 0.05 + Math.random()*0.05;
+  }
+  update(){
+    this.x += Math.cos(this.angle)*this.speed;
+    this.y += Math.sin(this.angle)*this.speed + this.gravity;
+    this.alpha -= 0.004;
+  }
+  draw(){
+    ctx.globalAlpha = this.alpha;
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,this.radius,0,2*Math.PI);
+    ctx.fillStyle = this.color;
+    ctx.fill();
+    ctx.globalAlpha =1;
+  }
+}
+
+// زر Yes
+const yesBtn=document.getElementById("yesBtn");
+const envelope=document.getElementById("envelope");
+const seal=document.getElementById("seal");
+
+yesBtn.addEventListener("click",()=>{
+  document.querySelector('.main-text').style.display='none';
+  fireworksCanvas.style.display='block';
+
+  const particles = [];
+  const colors = ['#ff0000','#ff7700','#ffff00','#ff00ff','#00ffff','#ffffff'];
+
+  const duration = 5000; // مدة أطول
+  const endTime = Date.now() + duration;
+
+  function launchExplosion(){
+    const x = Math.random()*fireworksCanvas.width;
+    const y = Math.random()*fireworksCanvas.height/2;
+    const color = colors[Math.floor(Math.random()*colors.length)];
+    for(let i=0;i<120;i++){
+      particles.push(new FireworkParticle(x,y,color));
+    }
+  }
+
+  function animate(){
+    ctx.fillStyle = 'rgba(0,0,0,0.15)';
+    ctx.fillRect(0,0,fireworksCanvas.width,fireworksCanvas.height);
+
+    if(Date.now() < endTime){
+      if(Math.random() < 0.5) launchExplosion();
+    }
+
+    for(let i=particles.length-1;i>=0;i--){
+      let p = particles[i];
+      p.update();
+      p.draw();
+      if(p.alpha <=0) particles.splice(i,1);
+    }
+
+    if(Date.now() < endTime || particles.length >0){
+      requestAnimationFrame(animate);
+    } else {
+      fireworksCanvas.style.display='none';
+      envelope.classList.add('open');
+      setTimeout(()=>seal.classList.add('center'),500);
+    }
+  }
+  animate();
+});
+
+// فتح الرسالة عند الضغط على الختم
+function openLetter(){
+  const letter = document.getElementById("letter");
+  letter.style.display="block";
+  document.getElementById("flap").style.display="none";
+  document.getElementById("seal").style.display="none";
+}
+
+// تحديث canvas عند تغيير حجم الشاشة
+window.addEventListener('resize',()=>{
+  fireworksCanvas.width = window.innerWidth;
+  fireworksCanvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
